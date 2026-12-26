@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LensaAlam | Dokumenter Satwa Liar & Fakta Alam</title>
+  <meta name="description" content="Jelajahi dunia bawah laut dan rimba Nusantara bersama LensaAlam. Dokumenter satwa liar dan fakta alam sinematik dalam Bahasa Indonesia.">
+  <meta name="theme-color" content="#080C0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cinematic Documentary Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <span class="pre-eyebrow">MEMASUKI DUA DUNIA</span>
+      <div class="pre-logo display">lensa<i>alam</i></div>
+      <div class="pre-bar"><i id="preBar"></i></div>
+      <div class="pre-meta">
+        <span>DOKUMENTER SATWA LIAR</span>
+        <b id="prePct">00%</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll progress bar -->
+  <div id="scrollBar" aria-hidden="true"></div>
+
+  <!-- Living Nature split backdrop + procedural Canvas (fish, bubbles, sunbeams, leaves, fireflies) -->
+  <div id="natureBg" aria-hidden="true"></div>
+  <canvas id="natureFx" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#utama" class="logo" id="brandLogo" aria-label="Beranda">
+        <b>lensa<i>alam</i></b>
+        <small>DIGITAL CREATOR</small>
+      </a>
+      <ul class="menu" id="menu">
+        <li><a href="#utama" data-sec="utama">Utama</a></li>
+        <li><a href="#dunia" data-sec="dunia" data-world-link="laut">Dunia Laut</a></li>
+        <li><a href="#dunia" data-sec="dunia-darat" data-world-link="darat">Satwa Darat</a></li>
+        <li><a href="#dokumentari" data-sec="dokumentari">Koleksi</a></li>
+        <li><a href="#tentang" data-sec="tentang">Tentang</a></li>
+        <li><a href="#kerjasama" data-sec="kerjasama">Kerjasama</a></li>
+      </ul>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Aktifkan suara suasana alam">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-txt">Suara: Off</span>
+      </button>
+      <a class="yt-cta" id="ytNav" target="_blank" rel="noopener noreferrer">▶ Saluran YouTube</a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile full-screen drawer -->
+  <nav class="drawer" id="drawer" aria-label="Menu mobile" aria-hidden="true">
+    <a href="#utama">Utama</a>
+    <a href="#dunia" data-world-link="laut">Dunia Laut</a>
+    <a href="#dunia" data-world-link="darat">Satwa Darat</a>
+    <a href="#dokumentari">Koleksi</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#kerjasama">Kerjasama</a>
+  </nav>
+
+  <main>
+    <!-- HERO: Full-viewport cinematic carousel with depth-layered foreground subjects -->
+    <section class="hero" id="utama" aria-roledescription="karusel" aria-label="Dua Dunia">
+      <div id="scenes"></div>
+      <div class="progress" id="progress" role="tablist" aria-label="Pilih dunia"></div>
+      <aside class="rail" id="rail" aria-label="Media sosial" hidden></aside>
+
+      <div class="hero-meta">
+        <div class="hm-left">
+          <div class="tag" id="heroTag">Dua Dunia. Satu Kehidupan.</div>
+          <p id="caption" aria-live="polite"></p>
+        </div>
+        <div></div>
+        <div class="hm-right">
+          <button class="ctl" id="prev" aria-label="Dunia sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="ctl" id="pause" aria-label="Jeda putaran otomatis">
+            <svg viewBox="0 0 24 24" fill="currentColor" id="pauseIco"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+          </button>
+          <button class="ctl" id="next" aria-label="Dunia berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn" href="#dunia" id="heroCta">Jelajahi <em>›</em></a>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <!-- Documentary Ticker Marquee -->
+    <div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto">
+      <div class="wrap">
+        <div class="rv">
+          <span class="eyebrow">Manifesto</span>
+          <h2 class="display" style="margin-top:14px">
+            <span class="ml">Satu menit.</span>
+            <span class="ml">Satu ilmu.</span>
+            <span class="ml ac">Satu manfaat.</span>
+          </h2>
+        </div>
+        <div>
+          <p class="lead rv d1" id="manifestoLead">
+            LensaAlam adalah platform kreator digital independen yang merekam kisah satwa liar — perilaku unik, habitat alami, dan misteri laut dalam — lalu mengisahkannya kembali secara sinematik dalam bahasa yang mudah dipahami. Kami percaya rasa ingin tahu adalah awal dari kepedulian terhadap alam.
+          </p>
+          <div class="pillars rv d2">
+            <div><b>Jelajahi</b><span>Menembus sudut alam yang jarang terlihat.</span></div>
+            <div><b>Pahami</b><span>Sains di balik setiap perilaku satwa.</span></div>
+            <div><b>Lestarikan</b><span>Berbagi ilmu, menjaga kehidupan.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: FEATURED DOCUMENTARY -->
+    <section class="sec" id="tayangan">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <span class="num">01 — Tayangan Utama</span>
+            <h1 class="display">Dokumenter Pilihan</h1>
+          </div>
+          <p>Karya dokumenter panjang terbaru — diriset, disunting, dan dinarasikan dengan pendekatan sinematik layar lebar.</p>
+        </div>
+        <div id="featured" class="rv d1"></div>
+      </div>
+    </section>
+
+    <!-- 02: TWO WORLDS -->
+    <section class="sec" id="dunia" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <span class="num">02 — Eksplorasi Dua Dunia</span>
+            <h2 class="display">Dua Dunia</h2>
+          </div>
+          <p>Pilih topik di bawah untuk langsung menyaring koleksi dokumenter dan video pendek.</p>
+        </div>
+        <div class="worlds" id="worlds"></div>
+      </div>
+    </section>
+
+    <!-- UPCOMING SCHEDULE -->
+    <section class="sec" id="akan-datang" style="padding-top:0" aria-labelledby="up-title">
+      <div class="wrap">
+        <div id="s7-upcoming" class="rv">
+          <h2 class="display" id="up-title">Akan Datang</h2>
+          <p class="up-sub">Jadwal tayang Shorts &amp; dokumenter dalam 7 hari ke depan · WIB (UTC+7)</p>
+          <section class="up-section" aria-labelledby="up-long-title">
+            <h3 id="up-long-title">Dokumenter Akan Datang</h3>
+            <div id="upcomingLong" class="up-grid long-grid"></div>
+          </section>
+          <section class="up-section" aria-labelledby="up-short-title">
+            <h3 id="up-short-title">Shorts Akan Datang</h3>
+            <div id="upcomingShort" class="up-grid short-grid"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: VIDEO LIBRARY (Streaming Shelves + Filtered Grid + 3D Living Cards) -->
+    <section class="sec" id="dokumentari" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <span class="num">03 — Perpustakaan</span>
+            <h2 class="display">Koleksi Video</h2>
+          </div>
+          <p>Seluruh episode dokumenter panjang dan Shorts edukatif, terkurasi rapi dalam satu tempat.</p>
+        </div>
+
+        <div class="lib-panel rv">
+          <div class="wtabs" id="seg" role="group" aria-label="Pilih dunia">
+            <button data-w="semua" aria-pressed="true">Semua<i data-n="semua"></i></button>
+            <button data-w="laut" aria-pressed="false">Laut<i data-n="laut"></i></button>
+            <button data-w="darat" aria-pressed="false">Darat<i data-n="darat"></i></button>
+            <button data-w="ilmu" aria-pressed="false">Sains &amp; Alam<i data-n="ilmu"></i></button>
+          </div>
+          <div class="lib-bar">
+            <label class="search">
+              <span class="sr">Cari video</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="q" placeholder="Cari satwa, ekosistem, atau judul…" autocomplete="off">
+            </label>
+            <div class="seg" id="fmt" role="group" aria-label="Format video">
+              <button data-f="semua" aria-pressed="true">Semua</button>
+              <button data-f="dok" aria-pressed="false">Dokumenter</button>
+              <button data-f="shorts" aria-pressed="false">Shorts</button>
+            </div>
+            <label>
+              <span class="sr">Bulan</span>
+              <select class="sort" id="month"><option value="">Semua bulan</option></select>
+            </label>
+            <label>
+              <span class="sr">Urutkan</span>
+              <select class="sort" id="sort">
+                <option value="baru">Terbaru dahulu</option>
+                <option value="lama">Terlama dahulu</option>
+                <option value="az">Judul A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <button class="topic" id="topicTag" hidden></button>
+        <div class="sr" id="libStatus" aria-live="polite"></div>
+
+        <!-- Default Streaming Shelves View -->
+        <div id="rails"></div>
+
+        <!-- Filtered/Searched Grid View -->
+        <div id="libGrid" hidden>
+          <div class="shelf" id="shelfLong">
+            <h3 class="shelf-h">Dokumenter <i id="nLong"></i></h3>
+            <div class="grid" id="grid"></div>
+          </div>
+          <div class="shelf" id="shelfShort">
+            <h3 class="shelf-h">Shorts <i id="nShort"></i></h3>
+            <div class="vgrid" id="gridShort"></div>
+            <button class="more" id="more" hidden></button>
+          </div>
+          <div class="empty" id="libEmpty" hidden>
+            <b>Tidak ada video ditemukan</b>
+            Coba kata kunci lain, atau <button id="libReset">tampilkan semua video</button>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: ABOUT + INTERACTIVE ECOSYSTEM DEPTH STRATA -->
+    <section class="sec about" id="tentang">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-copy rv">
+            <span class="eyebrow">04 — Tentang</span>
+            <h2 class="display">Kreator Bebas.<br>Cerita Alam.</h2>
+            <p>LensaAlam adalah studio media digital independen yang memproduksi dokumenter satwa liar, konten pendek edukatif, dan penceritaan visual mengenai dua dunia — lautan dan daratan.</p>
+            <p>Setiap karya dimulai dari satu pertanyaan sederhana, diperkuat riset faktual, dan disajikan dengan sinematografi modern agar sains terasa dekat dengan penonton.</p>
+            <div class="tally">
+              <a href="#dokumentari" data-tw="semua"><i data-n="semua"></i>video diterbitkan</a>
+              <a href="#dokumentari" data-tw="laut"><i data-n="laut"></i>kisah laut</a>
+              <a href="#dokumentari" data-tw="darat"><i data-n="darat"></i>kisah darat</a>
+            </div>
+          </div>
+
+          <!-- Vertical Ecosystem Strata with scroll-linked Depth Gauge -->
+          <div class="values strata rv d1">
+            <span class="gauge" aria-hidden="true"><em>+40 m</em></span>
+            <div class="band b1" data-m="40">
+              <i class="alt">Kanopi hutan</i>
+              <b>Bahasa alami</b>
+              <small>Narasi jernih, mengalir, dan mudah dipahami.</small>
+            </div>
+            <div class="band b2" data-m="0">
+              <img class="an" id="anDarat" alt="">
+              <i class="alt">Lantai hutan</i>
+              <b>Fakta sebelum sensasi</b>
+              <small>Setiap kisah bertumpu pada sains nyata.</small>
+            </div>
+            <div class="band b3" data-m="-20">
+              <img class="an" id="anLaut" alt="">
+              <i class="alt">Terumbu karang</i>
+              <b>Sinematik</b>
+              <small>Visual atmosferik yang menghormati subjeknya.</small>
+            </div>
+            <div class="band b4" data-m="-4000">
+              <svg class="ang" viewBox="0 0 220 130" aria-hidden="true">
+                <path d="M30 78c10-34 44-52 84-46 26 4 44 16 56 34l34-20-10 32 12 28-36-14c-14 18-36 28-64 26C70 116 40 104 30 78z"/>
+                <path class="ln" d="M96 32C88 10 60 2 40 18"/>
+                <path class="th" d="M32 78l12-6 4 12 8-12 5 13 8-12 5 11 7-9"/>
+                <circle class="ey" cx="82" cy="58" r="6"/>
+                <circle class="lure" cx="38" cy="20" r="7"/>
+              </svg>
+              <i class="alt">Zona abisal</i>
+              <b>Independen</b>
+              <small>Diproduksi mandiri dengan dedikasi penuh.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-quote rv">
+          <q>Dua Dunia.<br>Satu Kehidupan.</q>
+          <span>Laut &amp; darat — satu ekosistem yang saling menjaga</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: COLLABORATION WITH ANIMATED SVG CARDS -->
+    <section class="sec" id="kerjasama">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <span class="num">05 — Kerjasama</span>
+            <h2 class="display">Berkolaborasi</h2>
+          </div>
+          <p>Terbuka untuk kolaborasi bersama brand, lembaga pendidikan, organisasi konservasi, dan sesama kreator.</p>
+        </div>
+
+        <div class="collab-grid rv d1">
+          <div>
+            <svg class="cart" viewBox="0 0 280 170" aria-hidden="true">
+              <path class="f beam" d="M150 84L262 34v104L150 96z"/>
+              <path class="dr" pathLength="1" d="M20 146h240"/>
+              <path d="M96 118l-20 28M116 118l20 28"/>
+              <rect class="s" x="66" y="76" width="74" height="42" rx="7"/>
+              <path class="s" d="M140 88l14-7v32l-14-7z"/>
+              <g class="spin"><circle class="s" cx="82" cy="52" r="22"/><circle class="f" cx="82" cy="40" r="4.5"/><circle class="f" cx="92" cy="58" r="4.5"/><circle class="f" cx="72" cy="58" r="4.5"/></g>
+              <g class="spin"><circle class="s" cx="126" cy="56" r="17"/><circle class="f" cx="126" cy="47" r="3.5"/><circle class="f" cx="134" cy="61" r="3.5"/><circle class="f" cx="118" cy="61" r="3.5"/></g>
+              <g class="pop"><circle class="f" cx="220" cy="86" r="19"/><path class="d" d="M215 77l15 9-15 9z"/></g>
+            </svg>
+            <b>01</b>
+            <h4>Dokumenter Sponsor</h4>
+            <p>Seri dokumenter panjang bertema satwa liar, lingkungan, atau konservasi bersama brand Anda.</p>
+          </div>
+          <div>
+            <svg class="cart" viewBox="0 0 280 170" aria-hidden="true">
+              <path class="s" d="M140 146c-20-13-46-15-74-11V92c28-4 54-2 74 11 20-13 46-15 74-11v43c-28-4-54-2-74 11z"/>
+              <path class="dr" pathLength="1" d="M140 104v42M82 108c16-1 30 1 42 6M82 121c16-1 30 1 42 6M198 108c-16-1-30 1-42 6M198 121c-16-1-30 1-42 6"/>
+              <circle class="d" cx="140" cy="74" r="45"/>
+              <circle class="s" cx="140" cy="74" r="40"/>
+              <circle class="ring" pathLength="1" cx="140" cy="74" r="40" stroke-width="5" transform="rotate(-90 140 74)"/>
+              <path d="M140 44v5M170 74h-5M140 104v-5M110 74h5"/>
+              <path class="hand" d="M140 74V52" stroke-width="3"/>
+              <circle class="f" cx="140" cy="74" r="4"/>
+              <g class="f"><circle class="bob" cx="56" cy="58" r="4"/><circle class="bob b2" cx="78" cy="34" r="2.5"/><circle class="bob b3" cx="226" cy="54" r="4"/><circle class="bob b2" cx="206" cy="30" r="2.5"/></g>
+            </svg>
+            <b>02</b>
+            <h4>Konten Edukasi</h4>
+            <p>Video pendek "Satu Menit, Satu Ilmu" untuk kampanye kesadaran publik dan institusi pendidikan.</p>
+          </div>
+          <div>
+            <svg class="cart" viewBox="0 0 280 170" aria-hidden="true">
+              <path class="flowln" d="M72 112Q92 48 140 48M140 48Q188 48 208 112M208 112Q140 160 72 112"/>
+              <g class="bob"><circle class="s" cx="140" cy="48" r="27"/><circle class="f" cx="140" cy="41" r="7"/><path class="f" d="M126 62c1-8 7-12 14-12s13 4 14 12z"/></g>
+              <g class="bob b2"><circle class="s" cx="72" cy="112" r="27"/><rect class="f" x="57" y="104" width="30" height="20" rx="4"/><path class="f" d="M65 105l3-5h8l3 5z"/><circle class="d" cx="72" cy="114" r="6"/></g>
+              <g class="bob b3"><circle class="s" cx="208" cy="112" r="27"/><path class="f" d="M194 122c0-18 10-25 28-26-1 18-10 27-24 26z"/><path d="M190 128l18-18" stroke="#08161b"/></g>
+              <g class="pop"><path class="f" d="M140 88l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+            </svg>
+            <b>03</b>
+            <h4>Kolaborasi Kreator</h4>
+            <p>Ekspedisi dan proyek lintas kreator bersama fotografer alam, penyelam, dan peneliti satwa.</p>
+          </div>
+          <div>
+            <svg class="cart" viewBox="0 0 280 170" aria-hidden="true">
+              <path class="s" d="M84 26h66l24 24v96H84z"/>
+              <path class="dr" pathLength="1" d="M150 26v24h24"/>
+              <path class="wl" pathLength="1" d="M100 64h56"/>
+              <path class="wl w2" pathLength="1" d="M100 80h56"/>
+              <path class="wl w3" pathLength="1" d="M100 96h34"/>
+              <g class="stamp"><circle class="f" cx="158" cy="122" r="21"/><path d="M148 122l7 7 13-14" stroke="#08161b" stroke-width="4"/></g>
+              <g><path class="wave" d="M196 72a24 24 0 0 1 0 34"/><path class="wave v2" d="M208 60a41 41 0 0 1 0 58"/><path class="wave v3" d="M220 48a58 58 0 0 1 0 82"/><path class="wave" d="M66 72a24 24 0 0 0 0 34"/><path class="wave v2" d="M54 60a41 41 0 0 0 0 58"/><path class="wave v3" d="M42 48a58 58 0 0 0 0 82"/></g>
+            </svg>
+            <b>04</b>
+            <h4>Lisensi &amp; Media</h4>
+            <p>Permintaan lisensi cuplikan video, narasi <em>voice over</em>, serta liputan media dan pers.</p>
+          </div>
+        </div>
+
+        <div class="contact rv d2" id="contact"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MONUMENTAL FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-big">Dua Dunia.<br><span>Satu Kehidupan.</span></div>
+      <div class="foot-row">
+        <div>© <span id="yr"></span> <span id="footBrand">LensaAlam</span> · <span id="domain">lensaalam.id</span></div>
+        <nav id="footSocial" aria-label="Tautan sosial"></nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Preview Modal (opens when clicking cards in demo mode or videos without external link) -->
+  <div class="vmodal" id="vModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vModalTitle">
+    <div class="vmodal-backdrop" data-close></div>
+    <div class="vmodal-box">
+      <button class="vmodal-close" type="button" data-close aria-label="Tutup pratinjau">✕</button>
+      <div class="vmodal-media" id="vModalMedia"></div>
+      <div class="vmodal-body">
+        <span class="eyebrow" id="vModalWorld"></span>
+        <h3 class="display" id="vModalTitle"></h3>
+        <p id="vModalMeta"></p>
+        <p id="vModalDesc"></p>
+        <div class="vmodal-actions">
+          <a class="btn solid" id="vModalLink" target="_blank" rel="noopener noreferrer">Tonton di YouTube <em>▶</em></a>
+          <button class="btn" type="button" data-close>Tutup <em>✕</em></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
