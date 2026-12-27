@@ -5,7 +5,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  const WORLDS = { laut: 'Dunia Laut', darat: 'Satwa Darat', ilmu: 'Sains & Alam' };
+  const WORLDS = { laut: 'Dunia Laut', darat: 'Satwa Darat', angkasa: 'Luar Angkasa', ilmu: 'Sains & Alam' };
   const ICONS = {
     youtube: '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg>',
@@ -40,7 +40,7 @@
   /* ---------- PROCEDURAL AMBIENT SOUNDSCAPE (WEB AUDIO API) ---------- */
   const soundBtn = $('#soundBtn'), soundTxt = $('.sound-txt', soundBtn);
   let audioCtx = null, soundOn = false, currentEnv = 'laut';
-  let masterGain = null, oceanGain = null, forestGain = null, chimeTimer = null;
+  let masterGain = null, oceanGain = null, forestGain = null, spaceGain = null, chimeTimer = null;
 
   function buildAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -111,7 +111,22 @@
     fNoise.connect(fFilter); fFilter.connect(fVol); fVol.connect(forestGain);
     fNoise.start(); fLfo.start();
 
-    /* Occasional gentle nature harmonic (distant whale-tone or forest chime) */
+    /* SPACE LAYER: ethereal cosmic fifth drone + stardust shimmer */
+    spaceGain = audioCtx.createGain();
+    spaceGain.gain.value = 0.0001;
+    spaceGain.connect(masterGain);
+
+    [65.41, 98.0, 130.81, 196.0].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const sg = audioCtx.createGain();
+      osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+      osc.frequency.value = freq;
+      sg.gain.value = i < 2 ? 0.045 : 0.015;
+      osc.connect(sg); sg.connect(spaceGain);
+      osc.start();
+    });
+
+    /* Occasional gentle nature/cosmic harmonic */
     chimeTimer = setInterval(() => {
       if (!soundOn || !audioCtx || audioCtx.state !== 'running' || document.hidden) return;
       const now = audioCtx.currentTime;
@@ -127,6 +142,15 @@
         g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
         osc.connect(g); g.connect(oceanGain);
         osc.start(now); osc.stop(now + 3.3);
+      } else if (currentEnv === 'angkasa') {
+        const base = [392, 523.25, 659.25, 783.99][Math.floor(Math.random() * 4)];
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.005, now + 3.4);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.022, now + 1.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+        osc.connect(g); g.connect(spaceGain);
+        osc.start(now); osc.stop(now + 3.7);
       } else {
         const base = [1318, 1567, 1760, 2093][Math.floor(Math.random() * 4)];
         osc.frequency.setValueAtTime(base, now);
@@ -142,14 +166,15 @@
   }
 
   function setSoundEnv(world) {
-    currentEnv = world === 'darat' ? 'darat' : 'laut';
-    if (soundOn && soundTxt) soundTxt.textContent = currentEnv === 'laut' ? 'Suara: Laut' : 'Suara: Rimba';
-    if (!audioCtx || !oceanGain || !forestGain) return;
+    currentEnv = world === 'darat' ? 'darat' : world === 'angkasa' ? 'angkasa' : 'laut';
+    const labels = { laut: 'Suara: Laut', darat: 'Suara: Rimba', angkasa: 'Suara: Angkasa' };
+    if (soundOn && soundTxt) soundTxt.textContent = labels[currentEnv];
+    if (!audioCtx || !oceanGain || !forestGain || !spaceGain) return;
     const now = audioCtx.currentTime;
-    oceanGain.gain.cancelScheduledValues(now);
-    forestGain.gain.cancelScheduledValues(now);
+    [oceanGain, forestGain, spaceGain].forEach(g => g.gain.cancelScheduledValues(now));
     oceanGain.gain.setTargetAtTime(currentEnv === 'laut' ? 1 : 0.0001, now, 0.45);
     forestGain.gain.setTargetAtTime(currentEnv === 'darat' ? 1 : 0.0001, now, 0.45);
+    spaceGain.gain.setTargetAtTime(currentEnv === 'angkasa' ? 1 : 0.0001, now, 0.45);
   }
 
   if (soundBtn) {
@@ -161,7 +186,8 @@
       const now = audioCtx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setTargetAtTime(soundOn ? 0.55 : 0.0001, now, 0.35);
-      soundTxt.textContent = soundOn ? (currentEnv === 'laut' ? 'Suara: Laut' : 'Suara: Rimba') : 'Suara: Off';
+      const labels = { laut: 'Suara: Laut', darat: 'Suara: Rimba', angkasa: 'Suara: Angkasa' };
+      soundTxt.textContent = soundOn ? labels[currentEnv] : 'Suara: Off';
       setSoundEnv(currentEnv);
     });
   }
@@ -462,7 +488,8 @@
 
       const b = document.createElement('button');
       b.setAttribute('role', 'tab');
-      b.innerHTML = `<span>0${i + 1} — ${esc(s.world === 'laut' ? 'Laut' : 'Darat')}</span><span class="bar"><i></i></span>`;
+      const shortNames = { laut: 'Laut', darat: 'Darat', angkasa: 'Angkasa' };
+      b.innerHTML = `<span>0${i + 1} — ${esc(shortNames[s.world] || s.world)}</span><span class="bar"><i></i></span>`;
       b.addEventListener('click', () => { go(i); restart(); });
       prog.appendChild(b);
     });
@@ -568,7 +595,7 @@
   $('#heroCta').addEventListener('click', e => {
     e.preventDefault();
     const w = $('#heroCta').dataset.world;
-    glide(document.getElementById(w === 'darat' ? 'dunia-darat' : 'dunia-laut') || $('#dunia'));
+    glide(document.getElementById(`dunia-${w}`) || $('#dunia'));
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (!paused) restart(); });
   addEventListener('resize', () => { clearTimeout(window.__fh); window.__fh = setTimeout(fitHeads, 120); });
@@ -662,15 +689,17 @@
     }
   }
 
-  /* ---------- 02: TWO WORLDS ---------- */
+  /* ---------- 02: THREE WORLDS ---------- */
   function renderWorlds() {
-    $('#worlds').innerHTML = Object.entries(CONFIG.worlds).map(([k, w], i) => `
-      <article class="world rv ${i ? 'd2' : ''}" data-world="${k}" id="${k === 'darat' ? 'dunia-darat' : 'dunia-laut'}">
+    const entries = Object.entries(CONFIG.worlds);
+    const totalRoman = entries.length === 3 ? 'III' : 'II';
+    $('#worlds').innerHTML = entries.map(([k, w], i) => `
+      <article class="world rv ${i === 1 ? 'd1' : i === 2 ? 'd2' : ''}" data-world="${k}" id="dunia-${k}">
         <div class="wbg">
           <img src="${esc(w.img)}" alt="" loading="lazy">
           <img class="wfg" src="${esc(w.fg)}" alt="" loading="lazy">
         </div>
-        <span class="wnum">${esc(w.no)} / II</span>
+        <span class="wnum">${esc(w.no)} / ${totalRoman}</span>
         <span class="eyebrow">Eksplorasi</span>
         <h3 class="display">${esc(w.title).replace('Dunia ', 'Dunia<br>')}</h3>
         <p>${esc(w.text)}</p>
@@ -682,7 +711,7 @@
     $$('#worlds .all').forEach(b => b.addEventListener('click', e => { e.preventDefault(); applyFilter(b.dataset.w, ''); }));
     $$('[data-world-link]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
-      glide(document.getElementById(a.dataset.worldLink === 'darat' ? 'dunia-darat' : 'dunia-laut') || $('#dunia'));
+      glide(document.getElementById(`dunia-${a.dataset.worldLink}`) || $('#dunia'));
     }));
   }
 
@@ -737,6 +766,7 @@
   const dayName = v => v.ts ? new Date(v.ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
   const SHELVES = [
+    ['angkasa', 'Planet & Tata Surya', 'angkasa', v => v.world === 'angkasa' && !v.long],
     ['laut-dalam', 'Penghuni Laut Dalam & Samudra', 'laut', v => v.world === 'laut' && !v.long],
     ['rimba', 'Satwa Rimba & Reptilia', 'darat', v => v.world === 'darat' && !v.long],
     ['sains', 'Sains & Fenomena Alam', 'ilmu', v => v.world === 'ilmu' && !v.long]
@@ -1009,10 +1039,11 @@
     openModal(v);
   });
 
-  /* ---------- 04: INTERACTIVE ECOSYSTEM STRATA DEPTH GAUGE ---------- */
+  /* ---------- 04: INTERACTIVE ECOSYSTEM STRATA DEPTH/ALTITUDE GAUGE ---------- */
   function initStrata() {
     const st = $('.strata');
     if (!st) return;
+    if ($('#anAngkasa')) $('#anAngkasa').src = CONFIG.worlds.angkasa.fg;
     $('#anDarat').src = CONFIG.worlds.darat.fg;
     $('#anLaut').src = CONFIG.worlds.laut.fg;
 
@@ -1024,10 +1055,16 @@
       gauge.style.setProperty('--k', k.toFixed(4));
       const f = clamp(k * bands.length - .5, 0, bands.length - 1);
       const i = Math.floor(f);
-      const A = Number(bands[i].dataset.m);
-      const B = Number(bands[Math.min(i + 1, bands.length - 1)].dataset.m);
-      const val = Math.round(A + (B - A) * (f - i));
-      readout.textContent = (val > 0 ? '+' : val < 0 ? '−' : '') + Math.abs(val).toLocaleString('id-ID') + ' m';
+      const bandA = bands[i], bandB = bands[Math.min(i + 1, bands.length - 1)];
+      if (bandA.dataset.space === '1') {
+        const km = Math.max(1, Math.round(150000 * Math.pow(1 - (f - i), 2)));
+        readout.textContent = km >= 1000 ? `+${Math.round(km / 1000)} rb km` : `+${km} km`;
+      } else {
+        const A = Number(bandA.dataset.m);
+        const B = Number(bandB.dataset.m);
+        const val = Math.round(A + (B - A) * (f - i));
+        readout.textContent = (val > 0 ? '+' : val < 0 ? '−' : '') + Math.abs(val).toLocaleString('id-ID') + ' m';
+      }
       const activeIdx = Math.min(bands.length - 1, Math.floor(k * bands.length));
       bands.forEach((band, idx) => band.classList.toggle('now', idx === activeIdx));
     };
@@ -1308,8 +1345,9 @@
         menuLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === key));
         if (id === 'dunia-darat') setSoundEnv('darat');
         else if (id === 'dunia-laut') setSoundEnv('laut');
+        else if (id === 'dunia-angkasa') setSoundEnv('angkasa');
       }), { rootMargin: '-45% 0px -50% 0px' });
-      ['utama', 'dunia-laut', 'dunia-darat', 'dokumentari', 'tentang', 'kerjasama'].forEach(id => {
+      ['utama', 'dunia-laut', 'dunia-darat', 'dunia-angkasa', 'dokumentari', 'tentang', 'kerjasama'].forEach(id => {
         const el = document.getElementById(id);
         if (el) so.observe(el);
       });

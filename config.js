@@ -8,7 +8,7 @@ const CONFIG = {
     subtitle: "DIGITAL CREATOR",
     fullName: "LensaAlam",
     domain: "lensaalam.id",
-    tagline: "Dua Dunia. Satu Kehidupan."
+    tagline: "Tiga Dunia. Satu Semesta."
   },
 
   /* Kosongkan ("") tautan mana saja untuk menyembunyikan tombolnya */
@@ -27,10 +27,11 @@ const CONFIG = {
   autoplayMs: 8000,
 
   marquee: [
-    "Dua Dunia",
-    "Satu Kehidupan",
+    "Tiga Dunia",
+    "Satu Semesta",
     "Dunia Laut Dalam",
     "Rimba Nusantara",
+    "Planet & Luar Angkasa",
     "Satu Menit · Satu Ilmu · Satu Manfaat"
   ],
 
@@ -63,10 +64,24 @@ const CONFIG = {
         { x: "30%", y: "14%", sci: "Panthera tigris sumatrae", title: "Penglihatan Malam 6×", text: "Lapisan tapetum lucidum di balik retina memantulkan cahaya redup, ideal untuk berburu di rimba gelap.", stat: "Status · Kritis (Endemik)" },
         { x: "58%", y: "39%", sci: "Kamuflase Alami", title: "Belang Bak Sidik Jari", text: "Tidak ada dua harimau yang memiliki pola belang identik — polanya bahkan tercetak hingga ke kulit.", stat: "Habitat · Hutan Hujan Sumatera" }
       ]
+    },
+    {
+      world: "angkasa",
+      eyebrow: "JELAJAHI ALAM SEMESTA",
+      headline: "LUAR ANGKASA",
+      label: "Dunia Luar Angkasa & Planet",
+      caption: "Dari badai raksasa Jupiter hingga cincin es Saturnus — semesta menyimpan miliaran dunia yang menakjubkan.",
+      bg: "assets/hero-angkasa-bg.jpg",
+      fg: "assets/fg-angkasa.png",
+      free: { x: "50%", b: "12%", w: "min(56vw, 820px, 95vh)", ar: "2.2124", mx: "50%", mb: "22%", mw: "94vw" },
+      hotspots: [
+        { x: "20%", y: "48%", sci: "Saturnus · Sistem Cincin", title: "Cincin Es Raksasa", text: "Tersusun dari miliaran bongkahan es dan batu purba selebar 282.000 km, namun tebal rata-ratanya hanya sekitar 10 meter.", stat: "Lebar · 282.000 km" },
+        { x: "50%", y: "16%", sci: "Fenomena Atmosfer", title: "Badai Heksagon Kutub", text: "Arus jet raksasa berbentuk segi enam simetris berputar abadi di kutub utara Saturnus dengan lebar 2× diameter Bumi.", stat: "Diameter · 29.000 km" }
+      ]
     }
   ],
 
-  /* Section 02: Dua Dunia */
+  /* Section 02: Tiga Dunia */
   worlds: {
     laut: {
       no: "I",
@@ -83,6 +98,14 @@ const CONFIG = {
       img: "assets/hero-darat-bg.jpg",
       fg: "assets/fg-darat.png",
       cats: ["Mamalia Liar", "Reptilia", "Hutan Hujan", "Perilaku Satwa"]
+    },
+    angkasa: {
+      no: "III",
+      title: "Dunia Luar Angkasa",
+      text: "Planet tata surya, cincin es Saturnus, badai Jupiter, hingga lubang hitam — menembus batas ruang antar-bintang.",
+      img: "assets/hero-angkasa-bg.jpg",
+      fg: "assets/fg-angkasa.png",
+      cats: ["Planet Tata Surya", "Cincin & Bulan", "Lubang Hitam", "Eksoplanet"]
     }
   },
 
@@ -104,16 +127,16 @@ const CONFIG = {
   upcoming: [
     {
       format: "Dokumenter",
-      world: "darat",
-      title: "Penjaga Rimba Sumatera: Jejak Terakhir Sang Harimau",
-      thumb: "assets/thumb-borneo.jpg",
+      world: "angkasa",
+      title: "Jupiter & Europa: Samudra Tersembunyi di Balik Kerak Es",
+      thumb: "assets/thumb-planets.jpg",
       offsetHours: 29
     },
     {
       format: "Dokumenter",
-      world: "laut",
-      title: "Pemburu Senyap Samudra: Strategi Hiu Putih Raksasa",
-      thumb: "assets/thumb-shark.jpg",
+      world: "darat",
+      title: "Penjaga Rimba Sumatera: Jejak Terakhir Sang Harimau",
+      thumb: "assets/thumb-borneo.jpg",
       offsetHours: 74
     },
     {
@@ -125,43 +148,55 @@ const CONFIG = {
     },
     {
       format: "Shorts",
+      world: "angkasa",
+      title: "Apa yang Terjadi Jika Kita Jatuh ke Dalam Lubang Hitam?",
+      thumb: "assets/short-blackhole.jpg",
+      offsetHours: 5
+    },
+    {
+      format: "Shorts",
       world: "laut",
       title: "Kenapa Ikan Badut Kebal Terhadap Sengatan Anemon?",
       thumb: "assets/short-coral.jpg",
-      offsetHours: 7
+      offsetHours: 14
+    },
+    {
+      format: "Shorts",
+      world: "angkasa",
+      title: "Mengapa Langit di Planet Mars Berwarna Biru Saat Senja?",
+      thumb: "assets/short-mars.jpg",
+      offsetHours: 36
     },
     {
       format: "Shorts",
       world: "darat",
       title: "Bisa Komodo: Mitos Bakteri atau Racun Mematikan?",
       thumb: "assets/short-komodo.jpg",
-      offsetHours: 18
-    },
-    {
-      format: "Shorts",
-      world: "darat",
-      title: "Orangutan Membangun Sarang Baru Setiap Malam!",
-      thumb: "assets/thumb-borneo.jpg",
-      offsetHours: 42
+      offsetHours: 60
     },
     {
       format: "Shorts",
       world: "laut",
       title: "Indra Keenam Hiu: Mendeteksi Detak Jantung dari Jauh",
       thumb: "assets/thumb-shark.jpg",
-      offsetHours: 65
-    },
-    {
-      format: "Shorts",
-      world: "laut",
-      title: "Ubur-ubur Abadi yang Bisa Kembali Muda",
-      thumb: "assets/thumb-featured.jpg",
-      offsetHours: 91
+      offsetHours: 88
     }
   ],
 
   /* Section 03: Perpustakaan Video (Dokumenter panjang + Shorts) */
   videos: [
+    {
+      id: "doc-space-1",
+      world: "angkasa",
+      long: true,
+      topic: "Planet Tata Surya",
+      title: "Melintasi 8 Planet Tata Surya: Dari Neraka Venus hingga Badai Jupiter",
+      date: "2026-12-26",
+      dur: "14:26",
+      thumb: "assets/thumb-planets.jpg",
+      youtube: "https://www.youtube.com/@lensaalam",
+      desc: "Perjalanan sinematik menyusuri setiap planet di Tata Surya — cuaca ekstrem, cincin es Saturnus, dan bulan Europa yang mungkin menyimpan kehidupan."
+    },
     {
       id: "doc-1",
       world: "laut",
@@ -197,6 +232,61 @@ const CONFIG = {
       thumb: "assets/thumb-shark.jpg",
       youtube: "https://www.youtube.com/@lensaalam",
       desc: "Lebih tua dari pepohonan dan dinosaurus — bagaimana hiu menyempurnakan anatomi pemburu paling efisien di lautan?"
+    },
+    {
+      id: "sh-sp-1",
+      world: "angkasa",
+      long: false,
+      topic: "Lubang Hitam",
+      title: "Lubang Hitam Membengkokkan Waktu & Cahaya: Begini Cara Kerjanya",
+      date: "2026-12-27",
+      thumb: "assets/short-blackhole.jpg",
+      youtube: "https://www.youtube.com/@lensaalam",
+      desc: "Gravitasi ekstrem di sekitar horizon peristiwa melengkungkan ruang-waktu hingga satu jam di dekatnya bisa setara bertahun-tahun di Bumi."
+    },
+    {
+      id: "sh-sp-2",
+      world: "angkasa",
+      long: false,
+      topic: "Planet Tata Surya",
+      title: "Mars Pernah Memiliki Lautan Luas — Ke Mana Semua Airnya Pergi?",
+      date: "2026-12-26",
+      thumb: "assets/short-mars.jpg",
+      youtube: "https://www.youtube.com/@lensaalam",
+      desc: "Ketika medan magnet Mars melemah miliaran tahun lalu, angin matahari perlahan mengikis atmosfer dan menguapkan samudranya ke angkasa."
+    },
+    {
+      id: "sh-sp-3",
+      world: "angkasa",
+      long: false,
+      topic: "Cincin & Bulan",
+      title: "Cincin Saturnus Ternyata Sedang Menghilang Secara Perlahan!",
+      date: "2026-12-25",
+      thumb: "assets/hero-angkasa-bg.jpg",
+      youtube: "https://www.youtube.com/@lensaalam",
+      desc: "Fenomena 'hujan cincin' menarik ribuan kilogram partikel es ke atmosfer Saturnus setiap detiknya — cincin indahnya bersifat sementara."
+    },
+    {
+      id: "sh-sp-4",
+      world: "angkasa",
+      long: false,
+      topic: "Planet Tata Surya",
+      title: "Badai Merah Raksasa Jupiter Lebih Besar dari Seluruh Planet Bumi!",
+      date: "2026-12-23",
+      thumb: "assets/thumb-planets.jpg",
+      youtube: "https://www.youtube.com/@lensaalam",
+      desc: "Siklon raksasa berkecepatan lebih dari 600 km/jam ini telah mengamuk terus-menerus selama lebih dari 300 tahun."
+    },
+    {
+      id: "sh-sp-5",
+      world: "angkasa",
+      long: false,
+      topic: "Eksoplanet",
+      title: "Hujan Berlian di Neptunus & Uranus: Fakta Sains atau Mitos?",
+      date: "2026-12-16",
+      thumb: "assets/short-blackhole.jpg",
+      youtube: "https://www.youtube.com/@lensaalam",
+      desc: "Tekanan dan suhu luar biasa di dalam mantel metana raksasa es ini memampatkan atom karbon menjadi kristal berlian nyata."
     },
     {
       id: "sh-1",
